@@ -333,6 +333,510 @@
           "class": "none"
         }
       ]
+    },
+    {
+      "pid": "220415",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "OIL_PRESS_EST",
+          "unit": "kPa",
+          "class": "pressure",
+          "expression": "[S4:S5]"
+        }
+      ]
+    },
+    {
+      "pid": "220707",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "GRILLE_DUTY",
+          "unit": "%",
+          "class": "none",
+          "expression": "B4*100/255"
+        }
+      ]
+    },
+    {
+      "pid": "220461",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "CHARGE_TEMP_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "[B4:B5]"
+        }
+      ]
+    },
+    {
+      "pid": "22041F",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "LPFP_DES",
+          "unit": "psi",
+          "class": "pressure",
+          "expression": "B4*435/1000"
+        }
+      ]
+    },
+    {
+      "pid": "22032B",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "PEDAL_POS",
+          "unit": "%",
+          "class": "none",
+          "expression": "B4/2"
+        }
+      ]
+    },
+    {
+      "pid": "2203AF",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "TQ_REQ",
+          "unit": "%",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "22093C",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "THROTTLE_ACT",
+          "unit": "°",
+          "class": "none",
+          "expression": "[B4:B5]/512"
+        }
+      ]
+    },
+    {
+      "pid": "22091A",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "THROTTLE_DES",
+          "unit": "°",
+          "class": "none",
+          "expression": "[B4:B5]/512"
+        }
+      ]
+    },
+    {
+      "pid": "22038F",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "ECT_FINE",
+          "unit": "°C",
+          "class": "temperature",
+          "expression": "[S4:S5]/64"
+        }
+      ]
+    },
+    {
+      "pid": "2203EC",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "IGN_CORR_1",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/512"
+        }
+      ]
+    },
+    {
+      "pid": "22116B",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "IGN_TIME_1",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/4"
+        }
+      ]
+    },
+    {
+      "pid": "22099B",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "AC_STATE_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "[B4:B5]"
+        }
+      ]
+    },
+    {
+      "pid": "2203CA",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MAN_TEMP_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "22046F",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "INJ_MODE_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "220427",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "BYPASS_CMD",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4/255"
+        }
+      ]
+    },
+    {
+      "pid": "220318",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "CAM_INT_ACT",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "pid": "220319",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "CAM_EXH_ACT",
+          "unit": "°",
+          "class": "none",
+          "expression": "[B4:B5]/16"
+        }
+      ]
+    },
+    {
+      "pid": "220416",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "OIL_SW_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B6"
+        }
+      ]
+    },
+    {
+      "pid": "2203C0",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MIS_MON_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "224025",
+      "pid_init": "ATSH726;STCAFCP726,72E;",
+      "parameters": [
+        {
+          "name": "QUIESCENT_EST",
+          "unit": "mA",
+          "class": "current",
+          "expression": "[B4:B5]/2-1000"
+        }
+      ]
+    },
+    {
+      "pid": "2241E8",
+      "pid_init": "ATSH726;STCAFCP726,72E;",
+      "parameters": [
+        {
+          "name": "BCM_VOLT",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "B4/20+6"
+        }
+      ]
+    },
+    {
+      "pid": "220353",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "BARO_FINE",
+          "unit": "psi",
+          "class": "pressure",
+          "expression": "[B4:B5]*615/16963"
+        }
+      ]
+    },
+    {
+      "pid": "22057D",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "AMBIENT_ALT",
+          "unit": "°C",
+          "class": "temperature",
+          "expression": "B4/2-40"
+        }
+      ]
+    },
+    {
+      "pid": "220301",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MAP_SENS_V",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "[B4:B5]/1024"
+        }
+      ]
+    },
+    {
+      "pid": "220324",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "HPFP_SENS_V",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "[B4:B5]*5/1023"
+        }
+      ]
+    },
+    {
+      "pid": "22054D",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "LPFP_SENS_V",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "[S4:S5]/1024"
+        }
+      ]
+    },
+    {
+      "pid": "2203BB",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "CAM_EXH_DES",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "pid": "2203BC",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "CAM_INT_DES",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "pid": "22031A",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "CAM_INT_ERR",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "pid": "22031B",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "CAM_EXH_ERR",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "pid": "2205AC",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "KNOCK_1",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "2205AD",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "KNOCK_2",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "2205AE",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "KNOCK_3",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "2205AF",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "KNOCK_4",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "2205B0",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "KNOCK_5",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "2205B1",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "KNOCK_6",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "pid": "220382",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_1",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "pid": "220388",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_2",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "pid": "22038A",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_3",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "pid": "22038B",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_4",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "pid": "22038C",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_5",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "pid": "220398",
+      "pid_init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_6",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
     }
   ]
 }

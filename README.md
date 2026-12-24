@@ -1,6 +1,6 @@
 # Ford F-150 2017 · WiCAN PRO
 
-Installed 2026-12-24 on firmware `6.0.0-beta.19`. Verified stationary at idle, not calibrated under load. All 27 Ford-specific parameters refreshed on the adapter and reported numeric values in Home Assistant. The original 38 standard requests remain intact.
+Installed 2026-12-24 on firmware `6.0.0-beta.19`. Verified stationary at idle, not calibrated under load. All 69 Ford-specific parameters refreshed on the adapter and reported numeric values in Home Assistant. The original 38 standard requests remain intact.
 
 - [Vehicle profile](Ford-F150-2017-live.json) — the current single catalog entry. Not a full device restore file.
 - [AutoPID tables](live-autopid.json) — the installed standard and vehicle-specific rows with polling periods. Replacing a table overwrites its existing rows. Export your own configuration first.
@@ -39,6 +39,61 @@ Vehicle: `Ford: F150 2017`. Specific polling enabled, init `ATTP6;ATCAF1;`. Tran
 | `INT_CAM_DUTY` | 7E0 → 7E8 | `220316` | % | 15 |
 | `EXH_CAM_DUTY` | 7E0 → 7E8 | `220317` | % | 15 |
 | `SHIFT_RAW` | 7E1 → 7E9 | `221E23` | none | 5 |
+
+## Added Ford reads — provisional
+
+All rows below returned data at idle. The formulas, units and meanings are **unconfirmed**. Do not use for alerts. The following checks are required before removing the provisional flags:
+
+- [ ] Compare oil pressure to a trusted independent measurement at cold start and warm idle. Do not treat the raw switch byte as a warning bit.
+- [ ] Compare target and measured pressures and angles, pedal, torque demand, bypass and grille duty against a trusted scan tool across operating conditions.
+- [ ] Establish the six knock counters’ reset rules, and compare signed misfire acceleration to the Ford monitor. Neither represents a verified fault count.
+- [ ] Confirm signed cam angles, ignition corrections, sentinel values and error scaling. Verify raw A/C, injection, oil switch and monitor bitfields and manifold/charge temperature offsets.
+- [ ] Cross-check voltage, pressure, temperature and sensor scaling. Do not interpret the quiescent estimate with the engine running as parasitic draw.
+
+| Parameter | Request → reply | PID | Unit | Interval (s) |
+|---|---|---|---|---:|
+| `OIL_PRESS_EST` | 7E0 → 7E8 | `220415` | kPa | 10 |
+| `GRILLE_DUTY` | 7E0 → 7E8 | `220707` | % | 30 |
+| `CHARGE_TEMP_RAW` | 7E0 → 7E8 | `220461` | none | 30 |
+| `LPFP_DES` | 7E0 → 7E8 | `22041F` | psi | 10 |
+| `PEDAL_POS` | 7E0 → 7E8 | `22032B` | % | 10 |
+| `TQ_REQ` | 7E0 → 7E8 | `2203AF` | % | 15 |
+| `THROTTLE_ACT` | 7E0 → 7E8 | `22093C` | ° | 10 |
+| `THROTTLE_DES` | 7E0 → 7E8 | `22091A` | ° | 10 |
+| `ECT_FINE` | 7E0 → 7E8 | `22038F` | °C | 15 |
+| `IGN_CORR_1` | 7E0 → 7E8 | `2203EC` | ° | 15 |
+| `IGN_TIME_1` | 7E0 → 7E8 | `22116B` | ° | 15 |
+| `AC_STATE_RAW` | 7E0 → 7E8 | `22099B` | none | 30 |
+| `MAN_TEMP_RAW` | 7E0 → 7E8 | `2203CA` | none | 30 |
+| `INJ_MODE_RAW` | 7E0 → 7E8 | `22046F` | none | 30 |
+| `BYPASS_CMD` | 7E0 → 7E8 | `220427` | none | 15 |
+| `CAM_INT_ACT` | 7E0 → 7E8 | `220318` | ° | 15 |
+| `CAM_EXH_ACT` | 7E0 → 7E8 | `220319` | ° | 15 |
+| `OIL_SW_RAW` | 7E0 → 7E8 | `220416` | none | 30 |
+| `MIS_MON_RAW` | 7E0 → 7E8 | `2203C0` | none | 30 |
+| `QUIESCENT_EST` | 726 → 72E | `224025` | mA | 60 |
+| `BCM_VOLT` | 726 → 72E | `2241E8` | V | 30 |
+| `BARO_FINE` | 7E0 → 7E8 | `220353` | psi | 30 |
+| `AMBIENT_ALT` | 7E0 → 7E8 | `22057D` | °C | 30 |
+| `MAP_SENS_V` | 7E0 → 7E8 | `220301` | V | 30 |
+| `HPFP_SENS_V` | 7E0 → 7E8 | `220324` | V | 30 |
+| `LPFP_SENS_V` | 7E0 → 7E8 | `22054D` | V | 30 |
+| `CAM_EXH_DES` | 7E0 → 7E8 | `2203BB` | ° | 15 |
+| `CAM_INT_DES` | 7E0 → 7E8 | `2203BC` | ° | 15 |
+| `CAM_INT_ERR` | 7E0 → 7E8 | `22031A` | ° | 15 |
+| `CAM_EXH_ERR` | 7E0 → 7E8 | `22031B` | ° | 15 |
+| `KNOCK_1` | 7E0 → 7E8 | `2205AC` | none | 15 |
+| `KNOCK_2` | 7E0 → 7E8 | `2205AD` | none | 15 |
+| `KNOCK_3` | 7E0 → 7E8 | `2205AE` | none | 15 |
+| `KNOCK_4` | 7E0 → 7E8 | `2205AF` | none | 15 |
+| `KNOCK_5` | 7E0 → 7E8 | `2205B0` | none | 15 |
+| `KNOCK_6` | 7E0 → 7E8 | `2205B1` | none | 15 |
+| `MIS_ACCEL_1` | 7E0 → 7E8 | `220382` | none | 15 |
+| `MIS_ACCEL_2` | 7E0 → 7E8 | `220388` | none | 15 |
+| `MIS_ACCEL_3` | 7E0 → 7E8 | `22038A` | none | 15 |
+| `MIS_ACCEL_4` | 7E0 → 7E8 | `22038B` | none | 15 |
+| `MIS_ACCEL_5` | 7E0 → 7E8 | `22038C` | none | 15 |
+| `MIS_ACCEL_6` | 7E0 → 7E8 | `220398` | none | 15 |
 
 ## Sources
 

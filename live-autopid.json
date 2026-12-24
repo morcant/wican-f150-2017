@@ -1080,6 +1080,678 @@
           "class": "none"
         }
       ]
+    },
+    {
+      "name": "OIL_PRESS_EST",
+      "type": "specific",
+      "cmd": "220415",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 10000,
+      "parameters": [
+        {
+          "name": "OIL_PRESS_EST",
+          "unit": "kPa",
+          "class": "pressure",
+          "expression": "[S4:S5]"
+        }
+      ]
+    },
+    {
+      "name": "GRILLE_DUTY",
+      "type": "specific",
+      "cmd": "220707",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "GRILLE_DUTY",
+          "unit": "%",
+          "class": "none",
+          "expression": "B4*100/255"
+        }
+      ]
+    },
+    {
+      "name": "CHARGE_TEMP_RAW",
+      "type": "specific",
+      "cmd": "220461",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "CHARGE_TEMP_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "[B4:B5]"
+        }
+      ]
+    },
+    {
+      "name": "LPFP_DES",
+      "type": "specific",
+      "cmd": "22041F",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 10000,
+      "parameters": [
+        {
+          "name": "LPFP_DES",
+          "unit": "psi",
+          "class": "pressure",
+          "expression": "B4*435/1000"
+        }
+      ]
+    },
+    {
+      "name": "PEDAL_POS",
+      "type": "specific",
+      "cmd": "22032B",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 10000,
+      "parameters": [
+        {
+          "name": "PEDAL_POS",
+          "unit": "%",
+          "class": "none",
+          "expression": "B4/2"
+        }
+      ]
+    },
+    {
+      "name": "TQ_REQ",
+      "type": "specific",
+      "cmd": "2203AF",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "TQ_REQ",
+          "unit": "%",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "THROTTLE_ACT",
+      "type": "specific",
+      "cmd": "22093C",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 10000,
+      "parameters": [
+        {
+          "name": "THROTTLE_ACT",
+          "unit": "°",
+          "class": "none",
+          "expression": "[B4:B5]/512"
+        }
+      ]
+    },
+    {
+      "name": "THROTTLE_DES",
+      "type": "specific",
+      "cmd": "22091A",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 10000,
+      "parameters": [
+        {
+          "name": "THROTTLE_DES",
+          "unit": "°",
+          "class": "none",
+          "expression": "[B4:B5]/512"
+        }
+      ]
+    },
+    {
+      "name": "ECT_FINE",
+      "type": "specific",
+      "cmd": "22038F",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "ECT_FINE",
+          "unit": "°C",
+          "class": "temperature",
+          "expression": "[S4:S5]/64"
+        }
+      ]
+    },
+    {
+      "name": "IGN_CORR_1",
+      "type": "specific",
+      "cmd": "2203EC",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "IGN_CORR_1",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/512"
+        }
+      ]
+    },
+    {
+      "name": "IGN_TIME_1",
+      "type": "specific",
+      "cmd": "22116B",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "IGN_TIME_1",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/4"
+        }
+      ]
+    },
+    {
+      "name": "AC_STATE_RAW",
+      "type": "specific",
+      "cmd": "22099B",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "AC_STATE_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "[B4:B5]"
+        }
+      ]
+    },
+    {
+      "name": "MAN_TEMP_RAW",
+      "type": "specific",
+      "cmd": "2203CA",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "MAN_TEMP_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "INJ_MODE_RAW",
+      "type": "specific",
+      "cmd": "22046F",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "INJ_MODE_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "BYPASS_CMD",
+      "type": "specific",
+      "cmd": "220427",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "BYPASS_CMD",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4/255"
+        }
+      ]
+    },
+    {
+      "name": "CAM_INT_ACT",
+      "type": "specific",
+      "cmd": "220318",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CAM_INT_ACT",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "name": "CAM_EXH_ACT",
+      "type": "specific",
+      "cmd": "220319",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CAM_EXH_ACT",
+          "unit": "°",
+          "class": "none",
+          "expression": "[B4:B5]/16"
+        }
+      ]
+    },
+    {
+      "name": "OIL_SW_RAW",
+      "type": "specific",
+      "cmd": "220416",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "OIL_SW_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B6"
+        }
+      ]
+    },
+    {
+      "name": "MIS_MON_RAW",
+      "type": "specific",
+      "cmd": "2203C0",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "MIS_MON_RAW",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "QUIESCENT_EST",
+      "type": "specific",
+      "cmd": "224025",
+      "init": "ATSH726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 60000,
+      "parameters": [
+        {
+          "name": "QUIESCENT_EST",
+          "unit": "mA",
+          "class": "current",
+          "expression": "[B4:B5]/2-1000"
+        }
+      ]
+    },
+    {
+      "name": "BCM_VOLT",
+      "type": "specific",
+      "cmd": "2241E8",
+      "init": "ATSH726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "BCM_VOLT",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "B4/20+6"
+        }
+      ]
+    },
+    {
+      "name": "BARO_FINE",
+      "type": "specific",
+      "cmd": "220353",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "BARO_FINE",
+          "unit": "psi",
+          "class": "pressure",
+          "expression": "[B4:B5]*615/16963"
+        }
+      ]
+    },
+    {
+      "name": "AMBIENT_ALT",
+      "type": "specific",
+      "cmd": "22057D",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "AMBIENT_ALT",
+          "unit": "°C",
+          "class": "temperature",
+          "expression": "B4/2-40"
+        }
+      ]
+    },
+    {
+      "name": "MAP_SENS_V",
+      "type": "specific",
+      "cmd": "220301",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "MAP_SENS_V",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "[B4:B5]/1024"
+        }
+      ]
+    },
+    {
+      "name": "HPFP_SENS_V",
+      "type": "specific",
+      "cmd": "220324",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "HPFP_SENS_V",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "[B4:B5]*5/1023"
+        }
+      ]
+    },
+    {
+      "name": "LPFP_SENS_V",
+      "type": "specific",
+      "cmd": "22054D",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "LPFP_SENS_V",
+          "unit": "V",
+          "class": "voltage",
+          "expression": "[S4:S5]/1024"
+        }
+      ]
+    },
+    {
+      "name": "CAM_EXH_DES",
+      "type": "specific",
+      "cmd": "2203BB",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CAM_EXH_DES",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "name": "CAM_INT_DES",
+      "type": "specific",
+      "cmd": "2203BC",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CAM_INT_DES",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "name": "CAM_INT_ERR",
+      "type": "specific",
+      "cmd": "22031A",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CAM_INT_ERR",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "name": "CAM_EXH_ERR",
+      "type": "specific",
+      "cmd": "22031B",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CAM_EXH_ERR",
+          "unit": "°",
+          "class": "none",
+          "expression": "[S4:S5]/16"
+        }
+      ]
+    },
+    {
+      "name": "KNOCK_1",
+      "type": "specific",
+      "cmd": "2205AC",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "KNOCK_1",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "KNOCK_2",
+      "type": "specific",
+      "cmd": "2205AD",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "KNOCK_2",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "KNOCK_3",
+      "type": "specific",
+      "cmd": "2205AE",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "KNOCK_3",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "KNOCK_4",
+      "type": "specific",
+      "cmd": "2205AF",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "KNOCK_4",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "KNOCK_5",
+      "type": "specific",
+      "cmd": "2205B0",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "KNOCK_5",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "KNOCK_6",
+      "type": "specific",
+      "cmd": "2205B1",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "KNOCK_6",
+          "unit": "none",
+          "class": "none",
+          "expression": "B4"
+        }
+      ]
+    },
+    {
+      "name": "MIS_ACCEL_1",
+      "type": "specific",
+      "cmd": "220382",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_1",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "name": "MIS_ACCEL_2",
+      "type": "specific",
+      "cmd": "220388",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_2",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "name": "MIS_ACCEL_3",
+      "type": "specific",
+      "cmd": "22038A",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_3",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "name": "MIS_ACCEL_4",
+      "type": "specific",
+      "cmd": "22038B",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_4",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "name": "MIS_ACCEL_5",
+      "type": "specific",
+      "cmd": "22038C",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_5",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
+    },
+    {
+      "name": "MIS_ACCEL_6",
+      "type": "specific",
+      "cmd": "220398",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "MIS_ACCEL_6",
+          "unit": "none",
+          "class": "none",
+          "expression": "S4/64"
+        }
+      ]
     }
   ],
   "filters": []
