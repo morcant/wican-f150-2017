@@ -1,0 +1,1086 @@
+{
+  "groups": [
+    {
+      "name": "default",
+      "enabled_default": true,
+      "period_ms": 5000
+    }
+  ],
+  "pids": [
+    {
+      "name": "MonitorStatus",
+      "type": "std",
+      "cmd": "0101",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "MonitorStatus",
+          "expression": "[B3:B6]",
+          "unit": "Encoded",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "FuelSystemStatus",
+      "type": "std",
+      "cmd": "0103",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "FuelSystemStatus",
+          "expression": "[B3:B4]",
+          "unit": "Encoded",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "CalcEngineLoad",
+      "type": "std",
+      "cmd": "0104",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "CalcEngineLoad",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "power_factor",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "EngineCoolantTemp",
+      "type": "std",
+      "cmd": "0105",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "EngineCoolantTemp",
+          "expression": "B3-40",
+          "unit": "degC",
+          "class": "temperature",
+          "min": -40,
+          "max": 215
+        }
+      ]
+    },
+    {
+      "name": "ShortFuelTrimBank1",
+      "type": "std",
+      "cmd": "0106",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "ShortFuelTrimBank1",
+          "expression": "B3*0.78125-100",
+          "unit": "%",
+          "class": "volume_storage",
+          "min": -100,
+          "max": 99.21875
+        }
+      ]
+    },
+    {
+      "name": "LongFuelTrimBank1",
+      "type": "std",
+      "cmd": "0107",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "LongFuelTrimBank1",
+          "expression": "B3*0.78125-100",
+          "unit": "%",
+          "class": "volume_storage",
+          "min": -100,
+          "max": 99.21875
+        }
+      ]
+    },
+    {
+      "name": "ShortFuelTrimBank2",
+      "type": "std",
+      "cmd": "0108",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "ShortFuelTrimBank2",
+          "expression": "B3*0.78125-100",
+          "unit": "%",
+          "class": "volume_storage",
+          "min": -100,
+          "max": 99.21875
+        }
+      ]
+    },
+    {
+      "name": "LongFuelTrimBank2",
+      "type": "std",
+      "cmd": "0109",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "LongFuelTrimBank2",
+          "expression": "B3*0.78125-100",
+          "unit": "%",
+          "class": "volume_storage",
+          "min": -100,
+          "max": 99.21875
+        }
+      ]
+    },
+    {
+      "name": "IntakeManiAbsPress",
+      "type": "std",
+      "cmd": "010B",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "IntakeManiAbsPress",
+          "expression": "B3",
+          "unit": "kPa",
+          "class": "pressure",
+          "min": 0,
+          "max": 255
+        }
+      ]
+    },
+    {
+      "name": "EngineRPM",
+      "type": "std",
+      "cmd": "010C",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "EngineRPM",
+          "expression": "[B3:B4]*0.25",
+          "unit": "rpm",
+          "class": "speed",
+          "min": 0,
+          "max": 16384
+        }
+      ]
+    },
+    {
+      "name": "VehicleSpeed",
+      "type": "std",
+      "cmd": "010D",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "VehicleSpeed",
+          "expression": "B3",
+          "unit": "km/h",
+          "class": "speed",
+          "min": 0,
+          "max": 255
+        }
+      ]
+    },
+    {
+      "name": "TimingAdvance",
+      "type": "std",
+      "cmd": "010E",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "TimingAdvance",
+          "expression": "B3*0.5-64",
+          "unit": "deg",
+          "class": "none",
+          "min": -64,
+          "max": 64
+        }
+      ]
+    },
+    {
+      "name": "IntakeAirTemperature",
+      "type": "std",
+      "cmd": "010F",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "IntakeAirTemperature",
+          "expression": "B3-40",
+          "unit": "degC",
+          "class": "temperature",
+          "min": -40,
+          "max": 215
+        }
+      ]
+    },
+    {
+      "name": "ThrottlePosition",
+      "type": "std",
+      "cmd": "0111",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "ThrottlePosition",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "none",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "OxySensor2_Volt",
+      "type": "std",
+      "cmd": "0115",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "OxySensor2_Volt",
+          "expression": "B3*0.004999999888",
+          "unit": "volts",
+          "class": "voltage",
+          "min": 0,
+          "max": 1.274999976158142
+        },
+        {
+          "name": "OxySensor2_STFT",
+          "expression": "B4*0.78125-100",
+          "unit": "%",
+          "class": "none",
+          "min": -100,
+          "max": 99.21875
+        }
+      ]
+    },
+    {
+      "name": "OxySensor6_Volt",
+      "type": "std",
+      "cmd": "0119",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "OxySensor6_Volt",
+          "expression": "B3*0.004999999888",
+          "unit": "volts",
+          "class": "voltage",
+          "min": 0,
+          "max": 1.274999976158142
+        },
+        {
+          "name": "OxySensor6_STFT",
+          "expression": "B4*0.78125-100",
+          "unit": "%",
+          "class": "none",
+          "min": -100,
+          "max": 99.21875
+        }
+      ]
+    },
+    {
+      "name": "TimeSinceEngStart",
+      "type": "std",
+      "cmd": "011F",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "TimeSinceEngStart",
+          "expression": "[B3:B4]",
+          "unit": "seconds",
+          "class": "duration",
+          "min": 0,
+          "max": 65535
+        }
+      ]
+    },
+    {
+      "name": "DistanceMILOn",
+      "type": "std",
+      "cmd": "0121",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "DistanceMILOn",
+          "expression": "[B3:B4]",
+          "unit": "km",
+          "class": "distance",
+          "min": 0,
+          "max": 65535
+        }
+      ]
+    },
+    {
+      "name": "FuelRailGaug",
+      "type": "std",
+      "cmd": "0123",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "FuelRailGaug",
+          "expression": "[B3:B4]*655350/65535",
+          "unit": "kPa",
+          "class": "pressure",
+          "min": 0,
+          "max": 655350
+        }
+      ]
+    },
+    {
+      "name": "CmdEvapPurge",
+      "type": "std",
+      "cmd": "012E",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "CmdEvapPurge",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "none",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "FuelTankLevel",
+      "type": "std",
+      "cmd": "012F",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "FuelTankLevel",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "volume_storage",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "WarmUpsSinceCodeClear",
+      "type": "std",
+      "cmd": "0130",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "WarmUpsSinceCodeClear",
+          "expression": "B3",
+          "unit": "count",
+          "class": "none",
+          "min": 0,
+          "max": 255
+        }
+      ]
+    },
+    {
+      "name": "DistanceSinceCodeClear",
+      "type": "std",
+      "cmd": "0131",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "DistanceSinceCodeClear",
+          "expression": "[B3:B4]",
+          "unit": "km",
+          "class": "distance",
+          "min": 0,
+          "max": 65535
+        }
+      ]
+    },
+    {
+      "name": "AbsBaroPres",
+      "type": "std",
+      "cmd": "0133",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "AbsBaroPres",
+          "expression": "B3",
+          "unit": "kPa",
+          "class": "atmospheric_pressure",
+          "min": 0,
+          "max": 255
+        }
+      ]
+    },
+    {
+      "name": "OxySensor1_WRC_FAER",
+      "type": "std",
+      "cmd": "0134",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "OxySensor1_WRC_FAER",
+          "expression": "[B3:B4]*0.000030517578125",
+          "unit": "ratio",
+          "class": "gas",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "OxySensor1_Crnt",
+          "expression": "[B5:B6]*0.00390625-128",
+          "unit": "mA",
+          "class": "current",
+          "min": -128,
+          "max": 128
+        }
+      ]
+    },
+    {
+      "name": "OxySensor5_WRC_FAER",
+      "type": "std",
+      "cmd": "0138",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "OxySensor5_WRC_FAER",
+          "expression": "[B3:B4]*0.000030517578125",
+          "unit": "ratio",
+          "class": "gas",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "OxySensor5_Crnt",
+          "expression": "[B5:B6]*0.00390625-128",
+          "unit": "mA",
+          "class": "current",
+          "min": -128,
+          "max": 128
+        }
+      ]
+    },
+    {
+      "name": "CatTempBank1Sens1",
+      "type": "std",
+      "cmd": "013C",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "CatTempBank1Sens1",
+          "expression": "[B3:B4]*0.1000000015-40",
+          "unit": "degC",
+          "class": "temperature",
+          "min": -40,
+          "max": 6514
+        }
+      ]
+    },
+    {
+      "name": "CatTempBank2Sens1",
+      "type": "std",
+      "cmd": "013D",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "CatTempBank2Sens1",
+          "expression": "[B3:B4]*0.1000000015-40",
+          "unit": "degC",
+          "class": "temperature",
+          "min": -40,
+          "max": 6514
+        }
+      ]
+    },
+    {
+      "name": "MonStatusDriveCycle",
+      "type": "std",
+      "cmd": "0141",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "MonStatusDriveCycle",
+          "expression": "[B3:B6]",
+          "unit": "Encoded",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "ControlModuleVolt",
+      "type": "std",
+      "cmd": "0142",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "ControlModuleVolt",
+          "expression": "[B3:B4]*0.001000000047",
+          "unit": "V",
+          "class": "voltage",
+          "min": 0,
+          "max": 66
+        }
+      ]
+    },
+    {
+      "name": "AbsLoadValue",
+      "type": "std",
+      "cmd": "0143",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "AbsLoadValue",
+          "expression": "[B3:B4]*25700/65535",
+          "unit": "%",
+          "class": "power_factor",
+          "min": 0,
+          "max": 25700
+        }
+      ]
+    },
+    {
+      "name": "FuelAirCmdEquiv",
+      "type": "std",
+      "cmd": "0144",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "FuelAirCmdEquiv",
+          "expression": "[B3:B4]*0.000030517578125",
+          "unit": "ratio",
+          "class": "none",
+          "min": 0,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "name": "RelThrottlePos",
+      "type": "std",
+      "cmd": "0145",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "RelThrottlePos",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "none",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "AmbientAirTemp",
+      "type": "std",
+      "cmd": "0146",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "AmbientAirTemp",
+          "expression": "B3-40",
+          "unit": "degC",
+          "class": "temperature",
+          "min": -40,
+          "max": 215
+        }
+      ]
+    },
+    {
+      "name": "AbsThrottlePosD",
+      "type": "std",
+      "cmd": "0149",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "AbsThrottlePosD",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "none",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "AbsThrottlePosE",
+      "type": "std",
+      "cmd": "014A",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "AbsThrottlePosE",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "none",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "CmdThrottleAct",
+      "type": "std",
+      "cmd": "014C",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "CmdThrottleAct",
+          "expression": "B3*100/255",
+          "unit": "%",
+          "class": "none",
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "EvapSysVapPres",
+      "type": "std",
+      "cmd": "0154",
+      "group": "default",
+      "parameters": [
+        {
+          "name": "EvapSysVapPres",
+          "expression": "[B3:B4]-32767",
+          "unit": "Pa",
+          "class": "pressure",
+          "min": -32767,
+          "max": 32768
+        }
+      ]
+    },
+    {
+      "name": "TYRE_P_FL",
+      "type": "specific",
+      "cmd": "222813",
+      "init": "ATSH000726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "TYRE_P_FL",
+          "expression": "[B4:B5]/20",
+          "unit": "psi",
+          "class": "pressure",
+          "min": 0,
+          "max": 149.95
+        }
+      ]
+    },
+    {
+      "name": "TYRE_P_FR",
+      "type": "specific",
+      "cmd": "222814",
+      "init": "ATSH000726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "TYRE_P_FR",
+          "expression": "[B4:B5]/20",
+          "unit": "psi",
+          "class": "pressure",
+          "min": 0,
+          "max": 149.95
+        }
+      ]
+    },
+    {
+      "name": "TYRE_P_RR",
+      "type": "specific",
+      "cmd": "222815",
+      "init": "ATSH000726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "TYRE_P_RR",
+          "expression": "[B4:B5]/20",
+          "unit": "psi",
+          "class": "pressure",
+          "min": 0,
+          "max": 149.95
+        }
+      ]
+    },
+    {
+      "name": "TYRE_P_RL",
+      "type": "specific",
+      "cmd": "222816",
+      "init": "ATSH000726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "TYRE_P_RL",
+          "expression": "[B4:B5]/20",
+          "unit": "psi",
+          "class": "pressure",
+          "min": 0,
+          "max": 149.95
+        }
+      ]
+    },
+    {
+      "name": "BATT_SOC",
+      "type": "specific",
+      "cmd": "224028",
+      "init": "ATSH000726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "BATT_SOC",
+          "expression": "B4",
+          "unit": "%",
+          "class": "battery"
+        }
+      ]
+    },
+    {
+      "name": "BATT_CURRENT",
+      "type": "specific",
+      "cmd": "224209",
+      "init": "ATSH000726;STCAFCP726,72E;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "BATT_CURRENT",
+          "expression": "[S4:S6]/4",
+          "unit": "A",
+          "class": "current"
+        }
+      ]
+    },
+    {
+      "name": "OIL_LIFE",
+      "type": "specific",
+      "cmd": "22054B",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "OIL_LIFE",
+          "expression": "B4",
+          "unit": "%",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "TRAN_F_TEMP",
+      "type": "specific",
+      "cmd": "221E1C",
+      "init": "ATSH7E1;STCAFCP7E1,7E9;",
+      "group": "default",
+      "period_ms": 5000,
+      "parameters": [
+        {
+          "name": "TRAN_F_TEMP",
+          "expression": "[S4:S5]/16",
+          "unit": "°C",
+          "class": "temperature"
+        }
+      ]
+    },
+    {
+      "name": "TC_SLIP",
+      "type": "specific",
+      "cmd": "221E14",
+      "init": "ATSH7E1;STCAFCP7E1,7E9;",
+      "group": "default",
+      "period_ms": 5000,
+      "parameters": [
+        {
+          "name": "TC_SLIP",
+          "expression": "[S4:S5]/4",
+          "unit": "rpm",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "CMD_LINE_PRESS",
+      "type": "specific",
+      "cmd": "221E1A",
+      "init": "ATSH7E1;STCAFCP7E1,7E9;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CMD_LINE_PRESS",
+          "expression": "[S4:S5]*2",
+          "unit": "kPa",
+          "class": "pressure"
+        }
+      ]
+    },
+    {
+      "name": "CYL_HEAD_CORR",
+      "type": "specific",
+      "cmd": "220334",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "CYL_HEAD_CORR",
+          "expression": "[S4:S5]/64",
+          "unit": "°C",
+          "class": "temperature"
+        }
+      ]
+    },
+    {
+      "name": "MISFIRE_CYCLE",
+      "type": "specific",
+      "cmd": "220345",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "MISFIRE_CYCLE",
+          "expression": "[B4:B7]",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "GEN_TARGET_V",
+      "type": "specific",
+      "cmd": "220304",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "GEN_TARGET_V",
+          "expression": "[B4:B5]*0.000488",
+          "unit": "V",
+          "class": "voltage"
+        }
+      ]
+    },
+    {
+      "name": "GEN_CURRENT",
+      "type": "specific",
+      "cmd": "2204F7",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "GEN_CURRENT",
+          "expression": "[S4:S5]*781/50000",
+          "unit": "A",
+          "class": "current"
+        }
+      ]
+    },
+    {
+      "name": "FAN_REQUEST",
+      "type": "specific",
+      "cmd": "2203B9",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "FAN_REQUEST",
+          "expression": "[B4:B5]*40/13107",
+          "unit": "%",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "FUEL_PUMP_DUTY",
+      "type": "specific",
+      "cmd": "220307",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "FUEL_PUMP_DUTY",
+          "expression": "[B4:B5]*25/8192",
+          "unit": "%",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "LOW_FUEL_PRESS",
+      "type": "specific",
+      "cmd": "220548",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "LOW_FUEL_PRESS",
+          "expression": "[S4:S5]*10000/137892",
+          "unit": "psi",
+          "class": "pressure"
+        }
+      ]
+    },
+    {
+      "name": "HPFP_TARGET",
+      "type": "specific",
+      "cmd": "2203DC",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "HPFP_TARGET",
+          "expression": "[B4:B5]*1.4503773969",
+          "unit": "psi",
+          "class": "pressure"
+        }
+      ]
+    },
+    {
+      "name": "AC_PRESSURE",
+      "type": "specific",
+      "cmd": "220393",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "AC_PRESSURE",
+          "expression": "[B4:B5]*245251/845473",
+          "unit": "psi",
+          "class": "pressure"
+        }
+      ]
+    },
+    {
+      "name": "OCTANE_ADJ",
+      "type": "specific",
+      "cmd": "2203E8",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "OCTANE_ADJ",
+          "expression": "[S4:S5]/16384",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "WASTEGATE",
+      "type": "specific",
+      "cmd": "220462",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "WASTEGATE",
+          "expression": "[B4:B5]*100/32768",
+          "unit": "%",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "TIP_ABS",
+      "type": "specific",
+      "cmd": "22033E",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "TIP_ABS",
+          "expression": "[B4:B5]*37/33441",
+          "unit": "psi",
+          "class": "pressure"
+        }
+      ]
+    },
+    {
+      "name": "TIP_TARGET",
+      "type": "specific",
+      "cmd": "220466",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "TIP_TARGET",
+          "expression": "[B4:B5]*37/33441",
+          "unit": "psi",
+          "class": "pressure"
+        }
+      ]
+    },
+    {
+      "name": "FUEL_TEMP",
+      "type": "specific",
+      "cmd": "220429",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "FUEL_TEMP",
+          "expression": "[S4:S5]/64",
+          "unit": "°C",
+          "class": "temperature"
+        }
+      ]
+    },
+    {
+      "name": "INT_CAM_DUTY",
+      "type": "specific",
+      "cmd": "220316",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "INT_CAM_DUTY",
+          "expression": "[B4:B5]*25/8192",
+          "unit": "%",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "EXH_CAM_DUTY",
+      "type": "specific",
+      "cmd": "220317",
+      "init": "ATSH7E0;STCAFCP7E0,7E8;",
+      "group": "default",
+      "period_ms": 15000,
+      "parameters": [
+        {
+          "name": "EXH_CAM_DUTY",
+          "expression": "[B4:B5]*25/8192",
+          "unit": "%",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "SHIFT_RAW",
+      "type": "specific",
+      "cmd": "221E23",
+      "init": "ATSH7E1;STCAFCP7E1,7E9;",
+      "group": "default",
+      "period_ms": 5000,
+      "parameters": [
+        {
+          "name": "SHIFT_RAW",
+          "expression": "B4",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

@@ -1,0 +1,5 @@
+.env*
+*.zip
+before-dashboard.json
+*.pem
+*.key
