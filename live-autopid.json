@@ -49,7 +49,8 @@
           "min": 0,
           "max": 100
         }
-      ]
+      ],
+      "period_ms": 1000
     },
     {
       "name": "EngineCoolantTemp",
@@ -65,7 +66,8 @@
           "min": -40,
           "max": 215
         }
-      ]
+      ],
+      "period_ms": 10000
     },
     {
       "name": "ShortFuelTrimBank1",
@@ -145,7 +147,8 @@
           "min": 0,
           "max": 255
         }
-      ]
+      ],
+      "period_ms": 1000
     },
     {
       "name": "EngineRPM",
@@ -161,7 +164,8 @@
           "min": 0,
           "max": 16384
         }
-      ]
+      ],
+      "period_ms": 1000
     },
     {
       "name": "VehicleSpeed",
@@ -177,7 +181,8 @@
           "min": 0,
           "max": 255
         }
-      ]
+      ],
+      "period_ms": 1000
     },
     {
       "name": "TimingAdvance",
@@ -209,7 +214,8 @@
           "min": -40,
           "max": 215
         }
-      ]
+      ],
+      "period_ms": 10000
     },
     {
       "name": "ThrottlePosition",
@@ -465,7 +471,8 @@
           "min": -40,
           "max": 6514
         }
-      ]
+      ],
+      "period_ms": 10000
     },
     {
       "name": "CatTempBank2Sens1",
@@ -481,7 +488,8 @@
           "min": -40,
           "max": 6514
         }
-      ]
+      ],
+      "period_ms": 10000
     },
     {
       "name": "MonStatusDriveCycle",
@@ -575,7 +583,8 @@
           "min": -40,
           "max": 215
         }
-      ]
+      ],
+      "period_ms": 10000
     },
     {
       "name": "AbsThrottlePosD",
@@ -647,7 +656,7 @@
       "cmd": "222813",
       "init": "ATSH000726;STCAFCP726,72E;",
       "group": "default",
-      "period_ms": 30000,
+      "period_ms": 60000,
       "parameters": [
         {
           "name": "TYRE_P_FL",
@@ -665,7 +674,7 @@
       "cmd": "222814",
       "init": "ATSH000726;STCAFCP726,72E;",
       "group": "default",
-      "period_ms": 30000,
+      "period_ms": 60000,
       "parameters": [
         {
           "name": "TYRE_P_FR",
@@ -683,7 +692,7 @@
       "cmd": "222815",
       "init": "ATSH000726;STCAFCP726,72E;",
       "group": "default",
-      "period_ms": 30000,
+      "period_ms": 60000,
       "parameters": [
         {
           "name": "TYRE_P_RR",
@@ -701,7 +710,7 @@
       "cmd": "222816",
       "init": "ATSH000726;STCAFCP726,72E;",
       "group": "default",
-      "period_ms": 30000,
+      "period_ms": 60000,
       "parameters": [
         {
           "name": "TYRE_P_RL",
@@ -767,7 +776,7 @@
       "cmd": "221E1C",
       "init": "ATSH7E1;STCAFCP7E1,7E9;",
       "group": "default",
-      "period_ms": 5000,
+      "period_ms": 10000,
       "parameters": [
         {
           "name": "TRAN_F_TEMP",
@@ -783,7 +792,7 @@
       "cmd": "221E14",
       "init": "ATSH7E1;STCAFCP7E1,7E9;",
       "group": "default",
-      "period_ms": 5000,
+      "period_ms": 1000,
       "parameters": [
         {
           "name": "TC_SLIP",
@@ -799,7 +808,7 @@
       "cmd": "221E1A",
       "init": "ATSH7E1;STCAFCP7E1,7E9;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 2000,
       "parameters": [
         {
           "name": "CMD_LINE_PRESS",
@@ -815,7 +824,7 @@
       "cmd": "220334",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 10000,
       "parameters": [
         {
           "name": "CYL_HEAD_CORR",
@@ -975,7 +984,7 @@
       "cmd": "220462",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 2000,
       "parameters": [
         {
           "name": "WASTEGATE",
@@ -991,7 +1000,7 @@
       "cmd": "22033E",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 2000,
       "parameters": [
         {
           "name": "TIP_ABS",
@@ -1007,7 +1016,7 @@
       "cmd": "220466",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 2000,
       "parameters": [
         {
           "name": "TIP_TARGET",
@@ -1023,7 +1032,7 @@
       "cmd": "220429",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 10000,
       "parameters": [
         {
           "name": "FUEL_TEMP",
@@ -1071,7 +1080,7 @@
       "cmd": "221E23",
       "init": "ATSH7E1;STCAFCP7E1,7E9;",
       "group": "default",
-      "period_ms": 5000,
+      "period_ms": 1000,
       "parameters": [
         {
           "name": "SHIFT_RAW",
@@ -1087,7 +1096,7 @@
       "cmd": "220415",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 10000,
+      "period_ms": 2000,
       "parameters": [
         {
           "name": "OIL_PRESS_EST",
@@ -1151,7 +1160,7 @@
       "cmd": "22032B",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 10000,
+      "period_ms": 1000,
       "parameters": [
         {
           "name": "PEDAL_POS",
@@ -1167,7 +1176,7 @@
       "cmd": "2203AF",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 2000,
       "parameters": [
         {
           "name": "TQ_REQ",
@@ -1215,7 +1224,7 @@
       "cmd": "22038F",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 15000,
+      "period_ms": 10000,
       "parameters": [
         {
           "name": "ECT_FINE",
@@ -1439,7 +1448,7 @@
       "cmd": "22057D",
       "init": "ATSH7E0;STCAFCP7E0,7E8;",
       "group": "default",
-      "period_ms": 30000,
+      "period_ms": 10000,
       "parameters": [
         {
           "name": "AMBIENT_ALT",
