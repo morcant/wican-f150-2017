@@ -837,6 +837,90 @@
           "expression": "S4/64"
         }
       ]
+    },
+    {
+      "pid": "22401E",
+      "pid_init": "ATSH726;",
+      "parameters": [
+        {
+          "name": "BATT_CHG_IGN_NORM",
+          "expression": "[B4:B5]/10",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "pid": "224021",
+      "pid_init": "ATSH726;",
+      "parameters": [
+        {
+          "name": "BATT_DIS_ON_NORM",
+          "expression": "[B4:B5]/10",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "pid": "224026",
+      "pid_init": "ATSH726;",
+      "parameters": [
+        {
+          "name": "BATT_DIS_OFF_NORM",
+          "expression": "[B4:B5]/10",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "pid": "22420A",
+      "pid_init": "ATSH726;",
+      "parameters": [
+        {
+          "name": "BATT_STATE_RAW",
+          "expression": "B4",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "pid": "2241A9",
+      "pid_init": "ATSH726;",
+      "parameters": [
+        {
+          "name": "BATT_FLAGS_RAW",
+          "expression": "[B4:B7]",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "pid": "2240D1",
+      "pid_init": "ATSH726;",
+      "parameters": [
+        {
+          "name": "AUX_CTRL_RAW",
+          "expression": "B4",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "pid": "22423C",
+      "pid_init": "ATSH726;",
+      "parameters": [
+        {
+          "name": "BATT_B_EST",
+          "expression": "[S4:S5]/32",
+          "unit": "A",
+          "class": "current"
+        }
+      ]
     }
   ]
 }

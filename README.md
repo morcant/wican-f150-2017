@@ -1,6 +1,8 @@
 # Ford F-150 2017 · WiCAN PRO
 
-Installed 2026-12-24 on firmware `6.0.0-beta.19`. Tested at idle and on the road. Selected signals were checked under load, not independently calibrated. All 69 Ford-specific parameters refreshed on the adapter and reported numeric values in Home Assistant. The original 38 standard requests remain intact.
+Tested on firmware `6.0.0-beta.19`. The AutoPID table contains **114 requests** (38 standard and 76 Ford-specific) producing **118 parameters**. Road tests covered selected earlier signals. The seven new battery reads have been tested at idle only.
+
+See [diagnostic exclusions](UNSUPPORTED.md) for rejected requests, missing replies and uncertain decodes.
 
 - [Vehicle profile](Ford-F150-2017-live.json) — the current single catalog entry. Not a full device restore file.
 - [AutoPID tables](live-autopid.json) — the installed standard and vehicle-specific rows with polling periods. Replacing a table overwrites its existing rows. Export your own configuration first.
@@ -67,7 +69,7 @@ The following intervals apply to `live-autopid.json`, not the catalog entry. The
 
 ## Added Ford reads — provisional
 
-All rows below returned data at idle. The formulas, units and meanings are **unconfirmed**. Do not use for alerts. The following checks are required before removing the provisional flags:
+All rows in this section returned data at idle. The formulas, units and meanings are **unconfirmed**. Do not use for alerts. The following checks are required before removing the provisional flags:
 
 - [ ] Compare oil pressure to a trusted independent measurement at cold start and warm idle. Do not treat the raw switch byte as a warning bit.
 - [ ] Compare target and measured pressures and angles, pedal, torque demand, bypass and grille duty against a trusted scan tool across operating conditions.
@@ -119,6 +121,24 @@ All rows below returned data at idle. The formulas, units and meanings are **unc
 | `MIS_ACCEL_4` | 7E0 → 7E8 | `22038B` | none | 15 |
 | `MIS_ACCEL_5` | 7E0 → 7E8 | `22038C` | none | 15 |
 | `MIS_ACCEL_6` | 7E0 → 7E8 | `220398` | none | 15 |
+
+## Battery management — seven provisional reads
+
+Each request returned a matching positive response more than once in Park. All seven updated on the adapter and reached Home Assistant. This checks communication, not calibration. Do not use these values for alerts or battery-life estimates yet.
+
+| Parameter | Request → reply | PID | Unit | Interval (s) |
+|---|---|---|---|---:|
+| `BATT_CHG_IGN_NORM` | 726 → 72E | `22401E` | normalized | 60 |
+| `BATT_DIS_ON_NORM` | 726 → 72E | `224021` | normalized | 60 |
+| `BATT_DIS_OFF_NORM` | 726 → 72E | `224026` | normalized | 60 |
+| `BATT_STATE_RAW` | 726 → 72E | `22420A` | raw | 30 |
+| `BATT_FLAGS_RAW` | 726 → 72E | `2241A9` | raw | 30 |
+| `AUX_CTRL_RAW` | 726 → 72E | `2240D1` | raw | 60 |
+| `BATT_B_EST` | 726 → 72E | `22423C` | A (candidate) | 30 |
+
+- `BATT_CHG_IGN_NORM`, `BATT_DIS_ON_NORM`, `BATT_DIS_OFF_NORM`: normalized cumulative charge with ignition on and discharge with engine on/off. Divide the unsigned word by ten. These are **not established amp-hours**. Compare before shutdown and after the next start.
+- `BATT_STATE_RAW`, `BATT_FLAGS_RAW`, `AUX_CTRL_RAW`: state detection, management flags and auxiliary control mode. Keep the flags as a 32-bit field until individual bits are verified.
+- `BATT_B_EST`: signed word divided by 32. Confirm circuit and direction independently. Do not equate this with the existing predicted `BATT_CURRENT` or assume a second battery is installed.
 
 ## Sources
 

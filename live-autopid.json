@@ -1761,6 +1761,118 @@
           "expression": "S4/64"
         }
       ]
+    },
+    {
+      "name": "BATT_CHG_IGN_NORM",
+      "type": "specific",
+      "cmd": "22401E",
+      "init": "ATSH726;",
+      "group": "default",
+      "period_ms": 60000,
+      "parameters": [
+        {
+          "name": "BATT_CHG_IGN_NORM",
+          "expression": "[B4:B5]/10",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "BATT_DIS_ON_NORM",
+      "type": "specific",
+      "cmd": "224021",
+      "init": "ATSH726;",
+      "group": "default",
+      "period_ms": 60000,
+      "parameters": [
+        {
+          "name": "BATT_DIS_ON_NORM",
+          "expression": "[B4:B5]/10",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "BATT_DIS_OFF_NORM",
+      "type": "specific",
+      "cmd": "224026",
+      "init": "ATSH726;",
+      "group": "default",
+      "period_ms": 60000,
+      "parameters": [
+        {
+          "name": "BATT_DIS_OFF_NORM",
+          "expression": "[B4:B5]/10",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "BATT_STATE_RAW",
+      "type": "specific",
+      "cmd": "22420A",
+      "init": "ATSH726;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "BATT_STATE_RAW",
+          "expression": "B4",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "BATT_FLAGS_RAW",
+      "type": "specific",
+      "cmd": "2241A9",
+      "init": "ATSH726;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "BATT_FLAGS_RAW",
+          "expression": "[B4:B7]",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "AUX_CTRL_RAW",
+      "type": "specific",
+      "cmd": "2240D1",
+      "init": "ATSH726;",
+      "group": "default",
+      "period_ms": 60000,
+      "parameters": [
+        {
+          "name": "AUX_CTRL_RAW",
+          "expression": "B4",
+          "unit": "none",
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "name": "BATT_B_EST",
+      "type": "specific",
+      "cmd": "22423C",
+      "init": "ATSH726;",
+      "group": "default",
+      "period_ms": 30000,
+      "parameters": [
+        {
+          "name": "BATT_B_EST",
+          "expression": "[S4:S5]/32",
+          "unit": "A",
+          "class": "current"
+        }
+      ]
     }
   ],
   "filters": []
