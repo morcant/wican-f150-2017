@@ -1,6 +1,6 @@
 # Ford F-150 2017 · WiCAN PRO
 
-Tested on firmware `6.0.0-beta.19`. The AutoPID table contains **114 requests** (38 standard and 76 Ford-specific) producing **118 parameters**. Road tests covered selected earlier signals. The seven new battery reads have been tested at idle only.
+Tested on firmware `6.0.0-beta.19`. The AutoPID table contains **114 requests** (38 standard and 76 Ford-specific) producing **118 parameters**. Road tests covered selected signals, including the provisional battery counters. Their units and circuit assignments remain unverified.
 
 See [diagnostic exclusions](UNSUPPORTED.md) for rejected requests, missing replies and uncertain decodes.
 
@@ -23,6 +23,18 @@ Vehicle: `Ford: F150 2017`. Specific polling enabled, init `ATTP6;ATCAF1;`. Tran
 | `FuelTankLevel` | Unreliable for consumption estimates: transient zeros appeared between nonzero samples. Compare with the cluster and investigate a filtered signal. |
 | `DistanceSinceCodeClear` | Not an odometer. The standard counter can saturate at 65,535 km. Do not use it to detect trips. |
 | Actual gear and battery temperature | Excluded. Transfer-case mode and differential-lock status also need dedicated, independently tested signals. |
+
+### Interpreting road-test data
+
+- A brief `SHIFT_RAW` value of 102 between Drive and Park does not establish that the driver selected Neutral. Polling can miss intermediate positions. Validate the mapping with a sustained selection while stationary.
+- `TC_SLIP` approached zero during warm highway cruising, consistent with converter lockup. A median over changed states does not measure time spent locked.
+- `FAN_REQUEST` decreased as `ECT_FINE` fell after a temperature peak. This is commanded duty, not measured fan speed.
+- `MISFIRE_CYCLE` increased during stationary cold warm-up but not during subsequent driving. It read zero on a warm restart. The counter alone cannot diagnose a misfire.
+- `FuelTankLevel` sometimes returned zero for a single polling interval while moving. Preserve raw readings and require a sustained low level before alerting.
+- The ignition-off discharge counter advanced by the first observation after a stop. The charge counter advanced later in a different run. A polling timestamp does not establish when a counter changed or whether it measures amp-hours.
+- A persistent difference between tire channels warrants a cold gauge check. Confirm wheel assignments before inferring a leak.
+
+For Home Assistant backfill, verify timestamped states as well as the import result. A later restart recovered driving history after an earlier connection failed. Check deferred rows, rejects and logger storage errors separately; zero reported drops alone cannot prove complete coverage.
 
 ## Polling changes
 
