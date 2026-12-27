@@ -1875,5 +1875,86 @@
       ]
     }
   ],
-  "filters": []
+  "filters": [
+    {
+      "frame_id": 1072,
+      "name": "F150_430",
+      "profile": true,
+      "enabled": true,
+      "bus": "obd",
+      "group": "default",
+      "monitor_ms": 300,
+      "period_ms": 5000,
+      "parameters": [
+        {
+          "name": "ODO_CAN",
+          "expression": "[B1:B3]",
+          "unit": "km",
+          "min": 0,
+          "max": 16777214,
+          "class": "distance"
+        }
+      ]
+    },
+    {
+      "frame_id": 1076,
+      "name": "F150_434",
+      "profile": true,
+      "enabled": true,
+      "bus": "obd",
+      "group": "default",
+      "monitor_ms": 300,
+      "period_ms": 5000,
+      "parameters": [
+        {
+          "name": "FUEL_DISPLAY_CAN",
+          "expression": "([B0:B1] & 1023)*0.108696-5.217408",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "frame_id": 611,
+      "name": "F150_263",
+      "profile": true,
+      "enabled": true,
+      "bus": "obd",
+      "group": "default",
+      "monitor_ms": 300,
+      "period_ms": 5000,
+      "parameters": [
+        {
+          "name": "RANGE_CAN_RAW",
+          "expression": "B0 >> 5",
+          "unit": "none",
+          "min": 0,
+          "max": 7,
+          "class": "none"
+        }
+      ]
+    },
+    {
+      "frame_id": 342,
+      "name": "F150_156",
+      "profile": true,
+      "enabled": true,
+      "bus": "obd",
+      "group": "default",
+      "monitor_ms": 300,
+      "period_ms": 5000,
+      "parameters": [
+        {
+          "name": "OIL_TEMP_CAN",
+          "expression": "B1-60",
+          "unit": "°C",
+          "min": -60,
+          "max": 193,
+          "class": "temperature"
+        }
+      ]
+    }
+  ]
 }

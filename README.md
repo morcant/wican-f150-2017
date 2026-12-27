@@ -1,6 +1,6 @@
 # Ford F-150 2017 · WiCAN PRO
 
-Tested on firmware `6.0.0-beta.19`. The AutoPID table contains **114 requests** (38 standard and 76 Ford-specific) producing **118 parameters**. Road tests covered selected signals, including the provisional battery counters. Their units and circuit assignments remain unverified.
+Tested on firmware `6.0.0-beta.19`. The AutoPID table contains **114 requests** (38 standard and 76 Ford-specific) producing **118 diagnostic parameters**, plus **4 passive CAN filters** for **122 parameters** total. Road tests covered selected signals, including the provisional battery counters. Their units and circuit assignments remain unverified.
 
 See [diagnostic exclusions](UNSUPPORTED.md) for rejected requests, missing replies and uncertain decodes.
 
@@ -9,6 +9,23 @@ See [diagnostic exclusions](UNSUPPORTED.md) for rejected requests, missing repli
 - [Installation and rollback notes](LIVE-NOTES.txt) — the three `before-*.json` files cover only the pre-install AutoPID tables, settings and vehicle association, not a full backup.
 
 Vehicle: `Ford: F150 2017`. Specific polling enabled, init `ATTP6;ATCAF1;`. Transmission requests use `7E1` rather than the Transit profile’s `7E0`. `SHIFT_RAW` is a selector code, not actual gear. Tire pressure uses a divisor of 20. Confirm wheel positions against the cluster. Battery temperature and actual gear were excluded due to questionable readings.
+
+## Stage 1 passive CAN filters
+
+**Parked test only.** All four signals reached Home Assistant alongside diagnostic polling. The native CAN subscriber dropped frames and reported form errors, even though the SD parameter logger reported no drops. Do not rely on every transition being captured. Road behavior, sleep and wake recovery remain unverified. Wheel speeds are not included.
+
+| Signal | Frame | Interpretation and limits |
+|---|---|---|
+| `ODO_CAN` | `0x430` | Whole kilometers. Matched the cluster at one stop; verify increments. |
+| `FUEL_DISPLAY_CAN` | `0x434` | Percent. Consistent with the gauge at rest; filtering in motion is unconfirmed. |
+| `RANGE_CAN_RAW` | `0x263` | Raw code 6 agreed with 2H. Other positions and physical engagement are not verified. |
+| `OIL_TEMP_CAN` | `0x156` | Degrees Celsius. Changed during idle; no independent temperature reference. |
+
+Back up your current tables and settings first. The JSON files do not configure the CAN interface. On the tested truck, keep AutoPID enabled, set the native CAN interface to **listen-only at 500 kbit/s**, enable **Read main-bus filters with the CAN interface** (`filters_via_can`) and restart the adapter while parked. Leave raw CAN logging off. Verify your vehicle's bus rate before use. Use the vehicle entry or the complete table, not both.
+
+Check `stats.filters_via_can.active`, `published` and `drops_11` in `/api/autopid`, plus polling freshness and SD errors. If the native interface is unavailable, filters can use OBD monitor windows instead. A payload change can trigger processing before the five-second period expires. To revert, restore your own saved table and settings, restart and verify polling.
+
+Signal reference: [Ford/Lincoln powertrain DBC](https://github.com/commaai/opendbc/blob/a6512a3fce110752565773b503c3d80a814389e7/opendbc/dbc/ford_lincoln_base_pt.dbc). See the [beta.19 implementation](https://github.com/meatpiHQ/meatpi-components/blob/v6.0.0p-beta.19/components/autopid/autopid_hs.h) for native filter behavior.
 
 ## Road-test findings
 
